@@ -1,0 +1,40 @@
+{
+  "consumer": {
+    "name": "UserConsumer"
+  },
+  "provider": {
+    "name": "UserProvider"
+  },
+  "interactions": [
+    {
+      "description": "a request for user with ID 1",
+      "providerState": "a user with ID 1 exists",
+      "request": {
+        "method": "get",
+        "path": "/users/1"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+        },
+        "body": {
+          "id": 1,
+          "name": "John Doe"
+        },
+        "matchingRules": {
+          "$.body.id": {
+            "match": "type"
+          },
+          "$.body.name": {
+            "match": "type"
+          }
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "pactSpecification": {
+      "version": "2.0.0"
+    }
+  }
+}
